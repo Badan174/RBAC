@@ -112,28 +112,28 @@ const USERS = [
   },
   // 3. Thành viên nhóm BTL & các bạn xung quanh
   {
-    email: "minh.nv235101@sis.hust.edu.vn",
+    email: "minh.nguyen235101@sis.hust.edu.vn",
     fullName: "Nguyễn Văn Minh",
     phone: "+84911111101",
     password: "User@2026",
     roles: ["user-manager"],
   },
   {
-    email: "huong.lt235102@sis.hust.edu.vn",
+    email: "huong.le235102@sis.hust.edu.vn",
     fullName: "Lê Thị Hương",
     phone: "+84911111102",
     password: "User@2026",
     roles: ["auditor"],
   },
   {
-    email: "an.nv235103@sis.hust.edu.vn",
+    email: "an.nguyen235103@sis.hust.edu.vn",
     fullName: "Nguyễn Văn An",
     phone: "+84911111103",
     password: "User@2026",
     roles: ["member", "tro-giang"],
   },
   {
-    email: "linh.nt235104@sis.hust.edu.vn",
+    email: "linh.nguyen235104@sis.hust.edu.vn",
     fullName: "Nguyễn Thị Linh",
     phone: "+84911111104",
     password: "User@2026",
