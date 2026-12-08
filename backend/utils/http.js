@@ -51,6 +51,24 @@ function parseSort(raw, allowed, details) {
 
 const escapeRegex = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const VI_CHAR_MAP = {
+  a: "[aàáảãạăằắẳẵặâầấẩẫậ]",
+  e: "[eèéẻẽẹêềếểễệ]",
+  i: "[iìíỉĩị]",
+  o: "[oòóỏõọôồốổỗộơờớởỡợ]",
+  u: "[uùúủũụưừứửữự]",
+  y: "[yỳýỷỹỵ]",
+  d: "[dđ]",
+};
+
+function buildVietnameseRegex(raw) {
+  const escaped = escapeRegex(String(raw).trim());
+  return escaped.replace(/\\.|[aeioudy]/gi, (m) => {
+    if (m.startsWith("\\")) return m;
+    return VI_CHAR_MAP[m.toLowerCase()] || m;
+  });
+}
+
 const pageMeta = (page, limit, totalItems) => ({
   page,
   limit,
@@ -114,6 +132,7 @@ module.exports = {
   parsePaging,
   parseSort,
   escapeRegex,
+  buildVietnameseRegex,
   pageMeta,
   roleSummary,
   userView,

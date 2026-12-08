@@ -71,7 +71,6 @@ const ROLES = [
   },
 ];
 
-// Lưu ý: có thể thay họ tên/email các thành viên nhóm BTL & các bạn xung quanh cho khớp thực tế lớp học
 const USERS = [
   // 1. Bản thân ở vị trí đầu tiên (sort mặc định -createdAt sẽ hiện ở STT 1)
   {
@@ -81,7 +80,106 @@ const USERS = [
     password: "Admin@2026",
     roles: ["super-admin"],
   },
-  // 2. Bốn tài khoản riêng cho giảng viên kiểm tra (Mục 1.2 báo cáo)
+  // 2. Danh sách thành viên lớp / nhóm thực tế
+  {
+    email: "cong.cc235281@sis.hust.edu.vn",
+    fullName: "Cao Chí Công",
+    phone: null,
+    password: "User@2026",
+    roles: ["user-manager"],
+  },
+  {
+    email: "hung.dd235340@sis.hust.edu.vn",
+    fullName: "Dương Đình Hưng",
+    phone: null,
+    password: "User@2026",
+    roles: ["auditor"],
+  },
+  {
+    email: "tuan.ct235449@sis.hust.edu.vn",
+    fullName: "Chử Trọng Tuân",
+    phone: null,
+    password: "User@2026",
+    roles: ["member", "tro-giang"],
+  },
+  {
+    email: "duc.pt235296@sis.hust.edu.vn",
+    fullName: "Phạm Trung Đức",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "hoang.nh235336@sis.hust.edu.vn",
+    fullName: "Nguyễn Huy Hoàng",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "bao.td235271@sis.hust.edu.vn",
+    fullName: "Trần Đức Bảo",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "dung.lq235301@sis.hust.edu.vn",
+    fullName: "Lê Quang Dũng",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "vuong.bd235464@sis.hust.edu.vn",
+    fullName: "Bùi Đức Vượng",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "toan.tn235439@sis.hust.edu.vn",
+    fullName: "Trần Ngọc Toàn",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "lam.nd235360@sis.hust.edu.vn",
+    fullName: "Nguyễn Đức Lâm",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "huy.vx2416518@sis.hust.edu.vn",
+    fullName: "Vũ Xuân Huy",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "ba.nx235267@sis.hust.edu.vn",
+    fullName: "Nguyễn Xuân Ba",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "hai.vl235322@sis.hust.edu.vn",
+    fullName: "Vũ Long Hải",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  {
+    email: "bien.kg235272@sis.hust.edu.vn",
+    fullName: "Kiều Giang Biên",
+    phone: null,
+    password: "User@2026",
+    roles: ["member"],
+  },
+  // 3. Bốn tài khoản riêng cho giảng viên kiểm tra (Mục 1.2 báo cáo)
   {
     email: "gv.admin@hust.edu.vn",
     fullName: "Giảng viên Super Admin",
@@ -110,56 +208,7 @@ const USERS = [
     password: "GvMember@2026",
     roles: ["member"],
   },
-  // 3. Thành viên nhóm BTL & các bạn xung quanh
-  {
-    email: "minh.nguyen235101@sis.hust.edu.vn",
-    fullName: "Nguyễn Văn Minh",
-    phone: "+84911111101",
-    password: "User@2026",
-    roles: ["user-manager"],
-  },
-  {
-    email: "huong.le235102@sis.hust.edu.vn",
-    fullName: "Lê Thị Hương",
-    phone: "+84911111102",
-    password: "User@2026",
-    roles: ["auditor"],
-  },
-  {
-    email: "an.nguyen235103@sis.hust.edu.vn",
-    fullName: "Nguyễn Văn An",
-    phone: "+84911111103",
-    password: "User@2026",
-    roles: ["member", "tro-giang"],
-  },
-  {
-    email: "linh.nguyen235104@sis.hust.edu.vn",
-    fullName: "Nguyễn Thị Linh",
-    phone: "+84911111104",
-    password: "User@2026",
-    roles: ["member"],
-  },
-  {
-    email: "cuong.pv235105@sis.hust.edu.vn",
-    fullName: "Phạm Văn Cường",
-    phone: "+84911111105",
-    password: "User@2026",
-    roles: ["member"],
-  },
-  {
-    email: "tuan.dh235106@sis.hust.edu.vn",
-    fullName: "Đỗ Hoàng Tuấn",
-    phone: "+84911111106",
-    password: "User@2026",
-    roles: ["member"],
-  },
-  {
-    email: "mai.vt235107@sis.hust.edu.vn",
-    fullName: "Vũ Thị Mai",
-    phone: "+84911111107",
-    password: "User@2026",
-    roles: ["member"],
-  },
+  // 4. Tài khoản khóa mẫu để kiểm thử 403 ACCOUNT_LOCKED
   {
     email: "khoa.locked@sis.hust.edu.vn",
     fullName: "Trần Tài Khoản Khóa",

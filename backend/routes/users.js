@@ -15,7 +15,7 @@ const {
   isObjectId,
   parsePaging,
   parseSort,
-  escapeRegex,
+  buildVietnameseRegex,
   pageMeta,
   userView,
   roleSummary,
@@ -69,7 +69,7 @@ router.get("/", requirePermission("users:read"), async (req, res) => {
   const filter = { status: q.status || { $ne: "deleted" } };
   if (q.roleId) filter.roles = q.roleId;
   if (q.q && String(q.q).trim()) {
-    const re = { $regex: escapeRegex(String(q.q).trim()), $options: "i" };
+    const re = { $regex: buildVietnameseRegex(q.q), $options: "i" };
     filter.$or = [{ fullName: re }, { email: re }];
   }
 
