@@ -63,9 +63,9 @@
   <script type="text/babel">
     const { useState, useEffect, useCallback, useRef } = React;
 
-    // Đổi sang URL Backend online khi deploy (ví dụ https://rbac-backend.onrender.com/api/v1)
+    // Đổi sang URL Backend local khi chạy thử ở máy (http://localhost:3001/api/v1)
     // hoặc URL mock server của giảng viên khi kiểm thử chéo
-    const API_BASE = "http://localhost:3001/api/v1";
+    const API_BASE = "https://rbac-backend-20235291.onrender.com/api/v1";
 
     const TOKEN_KEY = "rbac_token";
     const REFRESH_KEY = "rbac_refresh_token";

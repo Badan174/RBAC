@@ -4,6 +4,8 @@
 
 - **Sinh viên thực hiện:** Trần Bá Dân (MSSV: `20235291` — `dan.tb235291@sis.hust.edu.vn`)
 - **Công nghệ:** Node.js, Express 5, MongoDB / Mongoose, JWT, bcryptjs, React 18 (CDN), Axios
+- **Frontend (online):** https://badan174.github.io/RBAC/
+- **Backend Base URL (online):** https://rbac-backend-20235291.onrender.com/api/v1
 
 ---
 
