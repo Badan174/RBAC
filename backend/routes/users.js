@@ -288,4 +288,86 @@ router.get("/:userId/permissions", requirePermission("users:read"), loadUser, as
   return res.json({ data, meta: { totalItems: data.length } });
 });
 
+router.get("/:userId/roles", requirePermission("users:read"), loadUser, (req, res) => {
+  const roles = (req.target.roles || []).filter((r) => r && r.code).map(roleSummary);
+  return res.json({ data: roles, meta: { totalItems: roles.length } });
+});
+
+router.put(
+  "/:userId/roles/:roleId",
+  requirePermission("roles:assign"),
+  loadUser,
+  loadRole,
+  async (req, res) => {
+    const missing = missingPermissions(req.role.permissions, req.permissions);
+    if (missing.length) {
+      return fail(
+        res,
+        403,
+        "PRIVILEGE_ESCALATION",
+        `Không thể gán vai trò '${req.role.code}' vì bạn không có quyền: ${missing.join(", ")}.`
+      );
+    }
+
+    await User.updateOne({ _id: req.target._id }, { $addToSet: { roles: req.role._id } });
+
+    await recordAudit(req, {
+      action: "USER_ROLE_ASSIGN",
+      targetType: "user",
+      targetId: req.target._id,
+      targetLabel: req.target.email,
+      details: { roleCode: req.role.code, roleName: req.role.name },
+    });
+
+    return res.status(204).end();
+  }
+);
+
+router.delete(
+  "/:userId/roles/:roleId",
+  requirePermission("roles:assign"),
+  loadUser,
+  loadRole,
+  async (req, res) => {
+    if (String(req.target._id) === String(req.user._id)) {
+      return fail(res, 403, "SELF_ACTION_FORBIDDEN", "Không thể tự gỡ vai trò của chính mình.");
+    }
+
+    const missing = missingPermissions(req.role.permissions, req.permissions);
+    if (missing.length) {
+      return fail(
+        res,
+        403,
+        "PRIVILEGE_ESCALATION",
+        `Không thể gỡ vai trò '${req.role.code}' vì bạn không có quyền: ${missing.join(", ")}.`
+      );
+    }
+
+    if (
+      req.role.code === "super-admin" &&
+      req.target.status === "active" &&
+      (await isLastSuperAdmin(req.target))
+    ) {
+      return fail(
+        res,
+        409,
+        "LAST_SUPER_ADMIN",
+        "Không thể gỡ vai trò super-admin khỏi người dùng super-admin đang hoạt động cuối cùng."
+      );
+    }
+
+    await User.updateOne({ _id: req.target._id }, { $pull: { roles: req.role._id } });
+
+    await recordAudit(req, {
+      action: "USER_ROLE_REMOVE",
+      targetType: "user",
+      targetId: req.target._id,
+      targetLabel: req.target.email,
+      details: { roleCode: req.role.code, roleName: req.role.name },
+    });
+
+    return res.status(204).end();
+  }
+);
+
 module.exports = router;
